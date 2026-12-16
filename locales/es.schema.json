@@ -1,5 +1,6 @@
 {
   "names": {
+    "countdown_bar": "Barra de cuenta regresiva",
     "404": "404",
     "borders": "Bordes",
     "collapsible_row": "Fila plegable",
@@ -191,6 +192,9 @@
     "layered_slideshow": "Presentación de diapositivas en capas"
   },
   "settings": {
+    "countdown_bar_enable": "Mostrar barra de cuenta regresiva",
+    "countdown_bar_end_time": "Fecha y hora de finalización",
+    "countdown_bar_text_color": "Color del texto de la cuenta regresiva",
     "alignment": "Alineación",
     "autoplay": "Reproducción automática",
     "background": "Fondo",
@@ -1064,6 +1068,8 @@
     "new_arrivals": "Novedades"
   },
   "info": {
+    "countdown_bar_end_time": "ISO 8601 con desfase de zona horaria, p. ej., 2027-02-14T23:59:00+05:30. La barra se oculta automáticamente después de este momento.",
+    "countdown_bar_link": "Déjalo vacío para enlazar a /collections/valentines",
     "carousel_layout_on_mobile": "En dispositivos móviles siempre se usa el carrusel",
     "video_alt_text": "Describe el video para personas usuarias de tecnologías de asistencia",
     "video_autoplay": "Los videos estarán silenciados de forma predeterminada",
