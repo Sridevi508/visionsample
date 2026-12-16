@@ -210,6 +210,8 @@
     "work_quickly_to_ship": "<p>We will work quickly to ship your order as soon as possible. Once your order has shipped, you will receive an email with further information. Delivery times vary depending on your location.</p>"
   },
   "info": {
+    "countdown_bar_end_time": "ISO 8601 with timezone offset, e.g. 2027-02-14T23:59:00+05:30. The bar hides automatically after this moment.",
+    "countdown_bar_link": "Leave empty to link to /collections/valentines",
     "applies_on_image_only": "Applies to images only",
     "aspect_ratio_adjusted": "Adjusted in some layouts",
     "carousel_hover_behavior_not_supported": "\"Carousel\" hover is not supported when \"Carousel\" type is selected at the section level",
@@ -234,6 +236,7 @@
     "media_type_info": "Features are populated from your menu links"
   },
   "names": {
+    "countdown_bar": "Countdown bar",
     "column": "Column",
     "product_title": "Product title",
     "custom_liquid": "Custom Liquid",
@@ -746,6 +749,9 @@
     "below_media": "Below media"
   },
   "settings": {
+    "countdown_bar_enable": "Show countdown bar",
+    "countdown_bar_end_time": "End date and time",
+    "countdown_bar_text_color": "Countdown text color",
     "accordion": "Accordion",
     "account": "Account",
     "alignment": "Alignment",

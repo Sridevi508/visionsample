@@ -1,5 +1,6 @@
 {
   "names": {
+    "countdown_bar": "Lišta s odpočtem",
     "404": "404",
     "borders": "Ohraničení",
     "collapsible_row": "Sbalitelný řádek",
@@ -191,6 +192,9 @@
     "layered_slideshow": "Vrstvená prezentace"
   },
   "settings": {
+    "countdown_bar_enable": "Zobrazit lištu s odpočtem",
+    "countdown_bar_end_time": "Datum a čas konce",
+    "countdown_bar_text_color": "Barva textu odpočtu",
     "alignment": "Zarovnání",
     "autoplay": "Automatické přehrávání",
     "background": "Pozadí",
@@ -1064,6 +1068,8 @@
     "new_arrivals": "Novinky"
   },
   "info": {
+    "countdown_bar_end_time": "ISO 8601 s posunem časového pásma, např. 2027-02-14T23:59:00+05:30. Po tomto okamžiku se lišta automaticky skryje.",
+    "countdown_bar_link": "Ponechte prázdné pro odkaz na /collections/valentines",
     "video_alt_text": "Popište video pro uživatele asistivních technologií",
     "video_autoplay": "Videa budou ve výchozím nastavení ztlumená",
     "video_external": "Použijte URL z YouTube nebo Vimeo",
