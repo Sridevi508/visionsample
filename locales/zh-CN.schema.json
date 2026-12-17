@@ -1,6 +1,5 @@
 {
   "names": {
-    "countdown_bar": "倒计时栏",
     "404": "404",
     "borders": "边框",
     "collapsible_row": "可折叠行",
@@ -192,9 +191,6 @@
     "layered_slideshow": "分层幻灯片"
   },
   "settings": {
-    "countdown_bar_enable": "显示倒计时栏",
-    "countdown_bar_end_time": "结束日期和时间",
-    "countdown_bar_text_color": "倒计时文本颜色",
     "alignment": "对齐方式",
     "autoplay": "自动播放",
     "background": "背景",
@@ -1068,8 +1064,6 @@
     "new_arrivals": "新品上架"
   },
   "info": {
-    "countdown_bar_end_time": "带时区偏移的 ISO 8601 格式，例如 2027-02-14T23:59:00+05:30。超过此时间后，该栏会自动隐藏。",
-    "countdown_bar_link": "留空则链接到 /collections/valentines",
     "video_alt_text": "为使用辅助技术的用户描述视频",
     "video_autoplay": "视频将默认静音",
     "video_external": "使用 YouTube 或 Vimeo URL",

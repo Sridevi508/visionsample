@@ -1,6 +1,5 @@
 {
   "names": {
-    "countdown_bar": "Lähtölaskentapalkki",
     "404": "404",
     "borders": "Reunukset",
     "collapsible_row": "Supistettava rivi",
@@ -192,9 +191,6 @@
     "layered_slideshow": "Kerroksittainen diaesitys"
   },
   "settings": {
-    "countdown_bar_enable": "Näytä lähtölaskentapalkki",
-    "countdown_bar_end_time": "Päättymispäivä ja -aika",
-    "countdown_bar_text_color": "Lähtölaskennan tekstin väri",
     "alignment": "Tasaus",
     "autoplay": "Automaattinen toisto",
     "background": "Tausta",
@@ -1068,8 +1064,6 @@
     "new_arrivals": "Uutuudet"
   },
   "info": {
-    "countdown_bar_end_time": "ISO 8601 aikavyöhykkeen siirtymällä, esim. 2027-02-14T23:59:00+05:30. Palkki piilotetaan automaattisesti tämän jälkeen.",
-    "countdown_bar_link": "Jätä tyhjäksi, jos haluat linkittää kohteeseen /collections/valentines",
     "carousel_layout_on_mobile": "Mobiilissa käytetään aina karusellia.",
     "video_alt_text": "Kuvaile video avustavan teknologian käyttäjille",
     "video_autoplay": "Videot mykistetään oletusarvoisesti",

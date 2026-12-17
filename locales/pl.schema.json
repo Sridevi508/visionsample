@@ -1,6 +1,5 @@
 {
   "names": {
-    "countdown_bar": "Pasek odliczania",
     "404": "404",
     "borders": "Obramowania",
     "collapsible_row": "Zwijany wiersz",
@@ -192,9 +191,6 @@
     "layered_slideshow": "Warstwowy pokaz slajdów"
   },
   "settings": {
-    "countdown_bar_enable": "Pokaż pasek odliczania",
-    "countdown_bar_end_time": "Data i godzina zakończenia",
-    "countdown_bar_text_color": "Kolor tekstu odliczania",
     "autoplay": "Autoodtwarzanie",
     "background": "Tło",
     "border_radius": "Promień narożnika",
@@ -1068,8 +1064,6 @@
     "new_arrivals": "Nowości"
   },
   "info": {
-    "countdown_bar_end_time": "ISO 8601 z przesunięciem strefy czasowej, np. 2027-02-14T23:59:00+05:30. Po tym momencie pasek zostanie automatycznie ukryty.",
-    "countdown_bar_link": "Pozostaw puste, aby linkować do /collections/valentines",
     "video_alt_text": "Opisz wideo dla użytkowników technologii wspomagających",
     "video_autoplay": "Domyślnie filmy będą wyciszone",
     "video_external": "Użyj adresu URL z YouTube lub Vimeo",

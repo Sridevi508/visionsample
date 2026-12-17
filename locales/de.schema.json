@@ -1,6 +1,5 @@
 {
   "names": {
-    "countdown_bar": "Countdown-Leiste",
     "404": "404",
     "borders": "Ränder",
     "collapsible_row": "Einklappbare Zeile",
@@ -192,9 +191,6 @@
     "layered_slideshow": "Überlagerte Slideshow"
   },
   "settings": {
-    "countdown_bar_enable": "Countdown-Leiste anzeigen",
-    "countdown_bar_end_time": "Enddatum und -uhrzeit",
-    "countdown_bar_text_color": "Textfarbe des Countdowns",
     "autoplay": "Autoplay",
     "background": "Hintergrund",
     "border_radius": "Eckenradius",
@@ -1068,8 +1064,6 @@
     "new_arrivals": "Neuheiten"
   },
   "info": {
-    "countdown_bar_end_time": "ISO 8601 mit Zeitzonenversatz, z. B. 2027-02-14T23:59:00+05:30. Die Leiste wird nach diesem Zeitpunkt automatisch ausgeblendet.",
-    "countdown_bar_link": "Leer lassen, um auf /collections/valentines zu verlinken",
     "video_alt_text": "Beschreibe das Video für Benutzer von Hilfstechnologien",
     "video_autoplay": "Videos werden standardmäßig stummgeschaltet",
     "video_external": "Verwende eine YouTube- oder Vimeo-URL",

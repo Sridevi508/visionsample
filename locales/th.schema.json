@@ -1,6 +1,5 @@
 {
   "names": {
-    "countdown_bar": "แถบนับถอยหลัง",
     "404": "404",
     "borders": "เส้นขอบ",
     "collapsible_row": "แถวที่พับเก็บได้",
@@ -192,9 +191,6 @@
     "layered_slideshow": "สไลด์โชว์แบบซ้อน"
   },
   "settings": {
-    "countdown_bar_enable": "แสดงแถบนับถอยหลัง",
-    "countdown_bar_end_time": "วันที่และเวลาสิ้นสุด",
-    "countdown_bar_text_color": "สีข้อความนับถอยหลัง",
     "alignment": "การจัดตำแหน่ง",
     "autoplay": "เล่นอัตโนมัติ",
     "background": "พื้นหลัง",
@@ -1068,8 +1064,6 @@
     "new_arrivals": "สินค้ามาใหม่"
   },
   "info": {
-    "countdown_bar_end_time": "ISO 8601 พร้อมค่าชดเชยเขตเวลา เช่น 2027-02-14T23:59:00+05:30 แถบจะซ่อนโดยอัตโนมัติหลังจากเวลานี้",
-    "countdown_bar_link": "เว้นว่างไว้เพื่อลิงก์ไปที่ /collections/valentines",
     "video_alt_text": "โปรดอธิบายวิดีโอสำหรับผู้ใช้เทคโนโลยีความช่วยเหลือพิเศษ",
     "video_autoplay": "วิดีโอจะถูกปิดเสียงตามค่าเริ่มต้น",
     "video_external": "ใช้ URL ของ YouTube หรือ Vimeo",
