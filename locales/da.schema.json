@@ -1,6 +1,5 @@
 {
   "names": {
-    "countdown_bar": "Nedtællingsbjælke",
     "404": "404",
     "borders": "Kanter",
     "collapsible_row": "Række, der kan skjules",
@@ -192,9 +191,6 @@
     "layered_slideshow": "Diasshow i lag"
   },
   "settings": {
-    "countdown_bar_enable": "Vis nedtællingsbjælke",
-    "countdown_bar_end_time": "Slutdato og -tidspunkt",
-    "countdown_bar_text_color": "Tekstfarve for nedtælling",
     "alignment": "Justering",
     "autoplay": "Automatisk afspilning",
     "background": "Baggrund",
@@ -1068,8 +1064,6 @@
     "new_arrivals": "Nye varer"
   },
   "info": {
-    "countdown_bar_end_time": "ISO 8601 med tidszoneforskydning, f.eks. 2027-02-14T23:59:00+05:30. Bjælken skjules automatisk efter dette tidspunkt.",
-    "countdown_bar_link": "Lad feltet være tomt for at linke til /collections/valentines",
     "carousel_layout_on_mobile": "Karrusellen bruges altid på mobil",
     "video_alt_text": "Beskriv videoen for brugere af hjælpeteknologi",
     "video_autoplay": "Videoer vil som standard være uden lyd",

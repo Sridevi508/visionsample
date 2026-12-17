@@ -1,6 +1,5 @@
 {
   "names": {
-    "countdown_bar": "Nedräkningsfält",
     "404": "404",
     "borders": "Kantlinjer",
     "collapsible_row": "Hopfällbar rad",
@@ -192,9 +191,6 @@
     "layered_slideshow": "Bildspel med lager"
   },
   "settings": {
-    "countdown_bar_enable": "Visa nedräkningsfält",
-    "countdown_bar_end_time": "Slutdatum och -tid",
-    "countdown_bar_text_color": "Textfärg för nedräkning",
     "alignment": "Justering",
     "autoplay": "Autouppspelning",
     "background": "Bakgrund",
@@ -1068,8 +1064,6 @@
     "new_arrivals": "Nyheter"
   },
   "info": {
-    "countdown_bar_end_time": "ISO 8601 med tidszonsförskjutning, t.ex. 2027-02-14T23:59:00+05:30. Fältet döljs automatiskt efter denna tidpunkt.",
-    "countdown_bar_link": "Lämna tomt för att länka till /collections/valentines",
     "video_alt_text": "Beskriv videon för användare av hjälpmedelsteknik",
     "video_autoplay": "Videor kommer att vara tystade som standard",
     "video_external": "Använd en URL från YouTube eller Vimeo",

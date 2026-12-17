@@ -41,17 +41,6 @@
         "padding-block-end": 15
       }
     },
-    "custom_countdown_bar": {
-      "type": "custom-countdown-bar",
-      "settings": {
-        "enable": true,
-        "label": "Valentine's Sale ends in",
-        "end_time": "2027-02-14T23:59:00+05:30",
-        "link": "",
-        "background_color": "#C8102E",
-        "text_color": "#FFFFFF"
-      }
-    },
     "header_section": {
       "type": "header",
       "blocks": {
@@ -124,7 +113,6 @@
   },
   "order": [
     "header_announcements_9jGBFp",
-    "custom_countdown_bar",
     "header_section"
   ]
 }

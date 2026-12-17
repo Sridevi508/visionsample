@@ -1,6 +1,5 @@
 {
   "names": {
-    "countdown_bar": "Geri sayım çubuğu",
     "404": "404",
     "borders": "Kenarlıklar",
     "collapsible_row": "Daraltılabilir satır",
@@ -192,9 +191,6 @@
     "layered_slideshow": "Katmanlı slayt gösterisi"
   },
   "settings": {
-    "countdown_bar_enable": "Geri sayım çubuğunu göster",
-    "countdown_bar_end_time": "Bitiş tarihi ve saati",
-    "countdown_bar_text_color": "Geri sayım metin rengi",
     "autoplay": "Otomatik oynatma",
     "background": "Arka plan",
     "border_radius": "Köşe yarıçapı",
@@ -1068,8 +1064,6 @@
     "new_arrivals": "Yeni gelenler"
   },
   "info": {
-    "countdown_bar_end_time": "Saat dilimi farkıyla ISO 8601, ör. 2027-02-14T23:59:00+05:30. Çubuk bu andan sonra otomatik olarak gizlenir.",
-    "countdown_bar_link": "/collections/valentines bağlantısı için boş bırakın",
     "video_alt_text": "Yardımcı teknoloji kullanıcıları için videoyu açıklayın",
     "video_autoplay": "Videolar varsayılan olarak sessize alınır",
     "video_external": "Bir YouTube veya Vimeo URL'si kullanın",
