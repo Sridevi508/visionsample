@@ -167,6 +167,35 @@
   </sticky-add-to-cart>
 {% endif %}
 
+{%- comment -%}
+  Optional per-template layout hook (used by templates/product.quoi.json).
+  Both settings are off by default, so templates that do not set them render exactly as before.
+{%- endcomment -%}
+{%- if section.settings.custom_column_split or section.settings.buy_buttons_min_height > 0 -%}
+  {%- liquid
+    assign split_media_width = section.settings.media_column_width
+    assign split_details_width = 100 | minus: split_media_width
+  -%}
+  <style>
+    {%- if section.settings.custom_column_split %}
+      @media screen and (min-width: 750px) {
+        #shopify-section-{{ section.id }} .product-information__grid.product-information--media-left:not(.product-information--media-none, .product-information__grid--half) {
+          grid-template-columns: minmax(0, {{ split_media_width }}fr) minmax(0, {{ split_details_width }}fr);
+        }
+
+        #shopify-section-{{ section.id }} .product-information__grid.product-information--media-right:not(.product-information--media-none, .product-information__grid--half) {
+          grid-template-columns: minmax(0, {{ split_details_width }}fr) minmax(0, {{ split_media_width }}fr);
+        }
+      }
+    {%- endif %}
+    {%- if section.settings.buy_buttons_min_height > 0 %}
+      #shopify-section-{{ section.id }} .product-details .add-to-cart-button {
+        min-height: {{ section.settings.buy_buttons_min_height }}px;
+      }
+    {%- endif %}
+  </style>
+{%- endif -%}
+
 {% render 'product-information-content',
   product_media_size: closest.product.media.size,
   section_id: section.id,
@@ -430,6 +459,35 @@
       "step": 4,
       "unit": "px",
       "default": 16
+    },
+    {
+      "type": "checkbox",
+      "id": "custom_column_split",
+      "label": "Custom desktop column split",
+      "info": "Sets the media and product details widths on desktop. Not used when equal columns is on.",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "media_column_width",
+      "label": "Media column width",
+      "min": 40,
+      "max": 70,
+      "step": 1,
+      "unit": "%",
+      "default": 55,
+      "visible_if": "{{ section.settings.custom_column_split }}"
+    },
+    {
+      "type": "range",
+      "id": "buy_buttons_min_height",
+      "label": "Add to cart minimum height",
+      "info": "0 uses the theme default.",
+      "min": 0,
+      "max": 64,
+      "step": 2,
+      "unit": "px",
+      "default": 0
     },
     {
       "type": "checkbox",
