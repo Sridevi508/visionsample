@@ -1,0 +1,104 @@
+/* Quoi product template (templates/product.quoi.json) styles.
+   Loaded only by sections/quoi-product-accordions.liquid and sections/quoi-trust-row.liquid,
+   which are only used on the product.quoi template. Main product overrides are additionally
+   scoped to main[data-template='product.quoi'] and the template's main section, so the default
+   product template and the quick-add modal are never affected. */
+
+/* 1. Main product section: gallery 55% / buy box 45% on desktop (single DOM, CSS only) */
+@media screen and (min-width: 750px) {
+  main[data-template='product.quoi']
+    [id^='shopify-section-'][id$='__main']
+    .product-information__grid:not(.product-information__grid--half, .product-information--media-none).product-information--media-left {
+    grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+  }
+
+  main[data-template='product.quoi']
+    [id^='shopify-section-'][id$='__main']
+    .product-information__grid:not(.product-information__grid--half, .product-information--media-none).product-information--media-right {
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  }
+}
+
+/* 2. Add to cart button: at least 44px high on desktop and mobile */
+main[data-template='product.quoi'] [id^='shopify-section-'][id$='__main'] .add-to-cart-button {
+  min-height: 44px;
+}
+
+/* 3. Product details accordions */
+.quoi-accordions__list {
+  width: 100%;
+}
+
+.quoi-accordions--narrow {
+  max-width: var(--narrow-content-width, 48rem);
+  margin-inline: auto;
+}
+
+.quoi-accordions--caret .icon-plus,
+.quoi-accordions--plus .icon-caret {
+  display: none;
+}
+
+.quoi-accordions__summary {
+  font-family: var(--quoi-summary-font-family);
+  font-style: var(--quoi-summary-font-style);
+  font-weight: var(--quoi-summary-font-weight);
+  font-size: var(--quoi-summary-font-size);
+  line-height: var(--quoi-summary-line-height);
+  text-transform: var(--quoi-summary-case);
+  min-height: var(--minimum-touch-target, 44px);
+  gap: var(--gap-sm, 0.75rem);
+}
+
+.quoi-accordions__content {
+  padding-block-end: var(--padding-sm);
+}
+
+.quoi-accordions--dividers .quoi-accordions__item .quoi-accordions__details {
+  border-block-end: var(--style-border-width, 1px) solid var(--color-border);
+}
+
+.quoi-accordions--dividers .quoi-accordions__item:first-child .quoi-accordions__details {
+  border-block-start: var(--style-border-width, 1px) solid var(--color-border);
+}
+
+/* 4. Trust row */
+.quoi-trust-row__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--quoi-trust-gap, 24px);
+  margin: 0;
+  padding: 0;
+}
+
+.quoi-trust-row__item {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-xs, 0.5rem);
+  flex: 1 1 0;
+  min-width: 10rem;
+  justify-content: center;
+  text-align: start;
+}
+
+.quoi-trust-row__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.quoi-trust-row__icon-media {
+  height: auto;
+}
+
+@media screen and (max-width: 749px) {
+  .quoi-trust-row__list {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .quoi-trust-row__item {
+    justify-content: flex-start;
+    flex: 0 0 auto;
+  }
+}
