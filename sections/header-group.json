@@ -11,6 +11,30 @@
   "type": "header",
   "name": "Header",
   "sections": {
+    "countdown_bar_valentine": {
+      "type": "countdown-bar",
+      "settings": {
+        "enable": true,
+        "leading_text": "Get your valentine gift's",
+        "trailing_text": "Save 15% on select products",
+        "end_datetime": "2027-02-14T23:59:00+05:30",
+        "button_label": "See deals",
+        "button_link": "/collections/valentines",
+        "label_days": "Days",
+        "label_hours": "Hours",
+        "label_minutes": "Minutes",
+        "label_seconds": "Seconds",
+        "timer_accessible_label": "Time left until the sale ends",
+        "background_color": "#4A4A4A",
+        "text_color": "#E6E6E6",
+        "label_color": "#FFFFFF",
+        "tile_top_color": "#8A8A8A",
+        "tile_bottom_color": "#6E6E6E",
+        "digit_color": "#FFFFFF",
+        "button_background_color": "#FFC72C",
+        "button_text_color": "#1A1A1A"
+      }
+    },
     "header_announcements_9jGBFp": {
       "type": "header-announcements",
       "blocks": {
@@ -112,6 +136,7 @@
     }
   },
   "order": [
+    "countdown_bar_valentine",
     "header_announcements_9jGBFp",
     "header_section"
   ]

@@ -1,0 +1,232 @@
+{%- comment -%}
+  Countdown bar (Valentine's sale). Header group section, rendered above the announcement bar.
+  The bar is output with the "hidden" attribute; assets/countdown-bar.js reveals it only while
+  the end date-time (ISO 8601 with offset) is valid and in the future, and hides it at zero.
+{%- endcomment -%}
+{%- liquid
+  assign cb_end = section.settings.end_datetime | strip
+  assign cb_leading = section.settings.leading_text | strip
+  assign cb_trailing = section.settings.trailing_text | strip
+  assign cb_button_label = section.settings.button_label | strip
+  assign cb_button_link = section.settings.button_link
+-%}
+{%- if section.settings.enable and cb_end != blank -%}
+  {{ 'countdown-bar.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'countdown-bar.js' | asset_url }}" defer></script>
+
+  <countdown-bar
+    class="countdown-bar"
+    id="CountdownBar-{{ section.id }}"
+    data-end="{{ cb_end | escape }}"
+    hidden
+    style="
+      --countdown-bar-bg: {{ section.settings.background_color }};
+      --countdown-bar-text: {{ section.settings.text_color }};
+      --countdown-bar-label: {{ section.settings.label_color }};
+      --countdown-bar-tile-top: {{ section.settings.tile_top_color }};
+      --countdown-bar-tile-bottom: {{ section.settings.tile_bottom_color }};
+      --countdown-bar-digit: {{ section.settings.digit_color }};
+      --countdown-bar-button-bg: {{ section.settings.button_background_color }};
+      --countdown-bar-button-text: {{ section.settings.button_text_color }};
+    "
+  >
+    <div class="countdown-bar__inner">
+      {%- if cb_leading != blank -%}
+        <p class="countdown-bar__text countdown-bar__text--leading">{{ cb_leading | escape }}</p>
+      {%- endif -%}
+
+      <div class="countdown-bar__timer" role="timer">
+        <span class="visually-hidden">
+          {%- if section.settings.timer_accessible_label != blank -%}
+            {{ section.settings.timer_accessible_label | escape }}:
+          {% endif -%}
+          <span data-countdown-sr></span>
+        </span>
+        <span class="countdown-bar__units" aria-hidden="true">
+          {%- liquid
+            assign cb_units = 'days,hours,minutes,seconds' | split: ','
+          -%}
+          {%- for cb_unit in cb_units -%}
+            {%- liquid
+              case cb_unit
+                when 'days'
+                  assign cb_label = section.settings.label_days
+                when 'hours'
+                  assign cb_label = section.settings.label_hours
+                when 'minutes'
+                  assign cb_label = section.settings.label_minutes
+                else
+                  assign cb_label = section.settings.label_seconds
+              endcase
+            -%}
+            <span class="countdown-bar__unit" data-unit="{{ cb_unit }}">
+              <span class="countdown-bar__label" data-label>{{ cb_label | escape }}</span>
+              <span class="countdown-bar__tiles" data-tiles>
+                <span class="countdown-bar__tile">0</span>
+                <span class="countdown-bar__tile">0</span>
+              </span>
+            </span>
+            {%- unless forloop.last -%}
+              <span class="countdown-bar__sep">:</span>
+            {%- endunless -%}
+          {%- endfor -%}
+        </span>
+      </div>
+
+      {%- if cb_trailing != blank -%}
+        <p class="countdown-bar__text countdown-bar__text--trailing">{{ cb_trailing | escape }}</p>
+      {%- endif -%}
+
+      {%- if cb_button_label != blank and cb_button_link != blank -%}
+        <div class="countdown-bar__cta">
+          <a class="countdown-bar__button" href="{{ cb_button_link }}">{{ cb_button_label | escape }}</a>
+        </div>
+      {%- endif -%}
+    </div>
+  </countdown-bar>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Countdown bar",
+  "tag": "div",
+  "class": "countdown-bar-section",
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable",
+      "label": "Show countdown bar",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "leading_text",
+      "label": "Leading text",
+      "default": "Get your valentine gift's"
+    },
+    {
+      "type": "text",
+      "id": "trailing_text",
+      "label": "Trailing text",
+      "default": "Save 15% on select products"
+    },
+    {
+      "type": "text",
+      "id": "end_datetime",
+      "label": "End date and time",
+      "default": "2027-02-14T23:59:00+05:30",
+      "info": "ISO 8601 with timezone offset: YYYY-MM-DDTHH:MM:SS+HH:MM, e.g. 2027-02-14T23:59:00+05:30 (India) or 2027-02-14T23:59:00Z (UTC). Without an offset, or when the date has passed, the bar is hidden."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "See deals"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link",
+      "default": "/collections/valentines"
+    },
+    {
+      "type": "header",
+      "content": "Timer labels"
+    },
+    {
+      "type": "text",
+      "id": "label_days",
+      "label": "Days label",
+      "default": "Days"
+    },
+    {
+      "type": "text",
+      "id": "label_hours",
+      "label": "Hours label",
+      "default": "Hours"
+    },
+    {
+      "type": "text",
+      "id": "label_minutes",
+      "label": "Minutes label",
+      "default": "Minutes"
+    },
+    {
+      "type": "text",
+      "id": "label_seconds",
+      "label": "Seconds label",
+      "default": "Seconds"
+    },
+    {
+      "type": "text",
+      "id": "timer_accessible_label",
+      "label": "Screen reader label for the timer",
+      "default": "Time left until the sale ends"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#4A4A4A"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#E6E6E6"
+    },
+    {
+      "type": "color",
+      "id": "label_color",
+      "label": "Timer labels",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "tile_top_color",
+      "label": "Tile top half",
+      "default": "#8A8A8A"
+    },
+    {
+      "type": "color",
+      "id": "tile_bottom_color",
+      "label": "Tile bottom half",
+      "default": "#6E6E6E"
+    },
+    {
+      "type": "color",
+      "id": "digit_color",
+      "label": "Digits",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "button_background_color",
+      "label": "Button background",
+      "default": "#FFC72C"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text",
+      "default": "#1A1A1A"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Countdown bar"
+    }
+  ]
+}
+{% endschema %}
