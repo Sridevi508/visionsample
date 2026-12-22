@@ -1,0 +1,38 @@
+{%- doc -%}
+  Renders one accordion panel for the Quoi product accordions section.
+  Uses the theme's accordion-custom element (assets/accordion-custom.js, loaded globally).
+
+  @param {object} block - The section block (for shopify_attributes and settings)
+  @param {string} heading - Panel heading text
+  @param {string} content - Panel HTML (already escaped for metafield text)
+  @param {boolean} [is_rte] - Whether content is rich text (product description)
+{%- enddoc -%}
+
+<accordion-custom
+  class="quoi-accordions__item"
+  {% if block.settings.open_by_default %}
+    open-by-default-on-desktop
+    open-by-default-on-mobile
+  {% endif %}
+>
+  <details
+    class="quoi-accordions__details"
+    {% if block.settings.open_by_default %}
+      open
+    {% endif %}
+    {{ block.shopify_attributes }}
+  >
+    <summary class="quoi-accordions__summary">
+      <span class="quoi-accordions__heading">{{ heading | escape }}</span>
+      <span class="svg-wrapper icon-caret icon-animated">
+        {{- 'icon-caret.svg' | inline_asset_content -}}
+      </span>
+      <span class="svg-wrapper icon-plus">
+        {{- 'icon-plus.svg' | inline_asset_content -}}
+      </span>
+    </summary>
+    <div class="details-content quoi-accordions__content{% if is_rte %} rte{% endif %}">
+      {{ content }}
+    </div>
+  </details>
+</accordion-custom>
