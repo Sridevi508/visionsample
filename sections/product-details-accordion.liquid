@@ -1,0 +1,365 @@
+{%- comment -%}
+  Product details accordion.
+  Shows collapsible panels for the product description and the product metafields
+  custom.specifications, custom.care_instructions and custom.shipping_returns (multi-line text).
+  A panel whose source is blank is not rendered. If every panel is blank, the section renders nothing.
+{%- endcomment -%}
+
+{%- assign product_resource = closest.product | default: product -%}
+
+{%- capture accordion_panels -%}
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign panel_heading = block.settings.heading | strip
+      assign panel_content = ''
+      assign panel_is_rte = false
+
+      case block.settings.source
+        when 'description'
+          assign description_text = product_resource.description | strip_html | strip
+          if description_text != blank or product_resource.description contains '<img' or product_resource.description contains '<iframe'
+            assign panel_content = product_resource.description
+            assign panel_is_rte = true
+          endif
+        when 'specifications'
+          assign metafield_text = product_resource.metafields.custom.specifications.value | strip
+          if metafield_text != blank
+            assign panel_content = metafield_text | escape | newline_to_br
+          endif
+        when 'care_instructions'
+          assign metafield_text = product_resource.metafields.custom.care_instructions.value | strip
+          if metafield_text != blank
+            assign panel_content = metafield_text | escape | newline_to_br
+          endif
+        when 'shipping_returns'
+          assign metafield_text = product_resource.metafields.custom.shipping_returns.value | strip
+          if metafield_text != blank
+            assign panel_content = metafield_text | escape | newline_to_br
+          endif
+      endcase
+    -%}
+    {%- if panel_heading != blank and panel_content != blank -%}
+      <accordion-custom
+        {% if block.settings.open_by_default %}
+          open-by-default-on-desktop
+          open-by-default-on-mobile
+        {% endif %}
+      >
+        <details
+          class="product-details-accordion__item"
+          {% if block.settings.open_by_default %}
+            open
+          {% endif %}
+          {{ block.shopify_attributes }}
+        >
+          <summary class="product-details-accordion__summary {{ section.settings.heading_preset }}">
+            <span class="product-details-accordion__title">{{ panel_heading | escape }}</span>
+            {%- if section.settings.icon_style == 'plus' -%}
+              <span class="svg-wrapper icon-plus">
+                {{- 'icon-plus.svg' | inline_asset_content -}}
+              </span>
+            {%- else -%}
+              <span class="svg-wrapper icon-caret icon-animated">
+                {{- 'icon-caret.svg' | inline_asset_content -}}
+              </span>
+            {%- endif -%}
+          </summary>
+          <div class="details-content product-details-accordion__content{% if panel_is_rte %} rte{% endif %}">
+            {%- if panel_is_rte -%}
+              {{ panel_content }}
+            {%- else -%}
+              <p>{{ panel_content }}</p>
+            {%- endif -%}
+          </div>
+        </details>
+      </accordion-custom>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if accordion_panels != blank -%}
+  <div class="section-background color-{{ section.settings.color_scheme }}"></div>
+  <div
+    class="section section--page-width color-{{ section.settings.color_scheme }} product-details-accordion"
+    data-testid="product-details-accordion"
+  >
+    <div
+      class="product-details-accordion__inner spacing-style product-details-accordion__inner--{{ section.settings.content_width }}{% if section.settings.dividers %} product-details-accordion__inner--dividers{% endif %}"
+      style="{% render 'spacing-style', settings: section.settings %} --product-details-accordion-row-padding: {{ section.settings.row_padding }}px;"
+    >
+      {%- if section.settings.heading != blank -%}
+        <h2 class="product-details-accordion__heading {{ section.settings.section_heading_preset }}">
+          {{ section.settings.heading | escape }}
+        </h2>
+      {%- endif -%}
+      {{ accordion_panels }}
+    </div>
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .product-details-accordion__inner {
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .product-details-accordion__inner--narrow {
+    max-width: var(--narrow-content-width);
+  }
+
+  .product-details-accordion__heading {
+    margin-block-end: var(--margin-md);
+  }
+
+  .product-details-accordion__summary {
+    gap: var(--gap-sm);
+    min-height: var(--minimum-touch-target);
+    padding-block: var(--product-details-accordion-row-padding);
+  }
+
+  .product-details-accordion__title {
+    flex: 1 1 auto;
+  }
+
+  .product-details-accordion__content {
+    padding-block-end: var(--product-details-accordion-row-padding);
+  }
+
+  .product-details-accordion__content > p {
+    margin: 0;
+  }
+
+  .product-details-accordion__inner--dividers .product-details-accordion__item {
+    border-block-end: var(--style-border-width, 1px) solid var(--color-border);
+  }
+
+  .product-details-accordion__inner--dividers accordion-custom:first-of-type .product-details-accordion__item {
+    border-block-start: var(--style-border-width, 1px) solid var(--color-border);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product details accordion",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "panel",
+      "name": "Accordion panel",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "info": "Panels with an empty heading are hidden.",
+          "default": "Specifications"
+        },
+        {
+          "type": "select",
+          "id": "source",
+          "label": "Content source",
+          "info": "Metafields use the custom namespace and the multi-line text type. Panels with empty content are hidden.",
+          "options": [
+            {
+              "value": "description",
+              "label": "Product description"
+            },
+            {
+              "value": "specifications",
+              "label": "Metafield: custom.specifications"
+            },
+            {
+              "value": "care_instructions",
+              "label": "Metafield: custom.care_instructions"
+            },
+            {
+              "value": "shipping_returns",
+              "label": "Metafield: custom.shipping_returns"
+            }
+          ],
+          "default": "specifications"
+        },
+        {
+          "type": "checkbox",
+          "id": "open_by_default",
+          "label": "Open by default",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Section heading",
+      "info": "Optional. Leave empty to hide."
+    },
+    {
+      "type": "select",
+      "id": "section_heading_preset",
+      "label": "Section heading style",
+      "options": [
+        {
+          "value": "h3",
+          "label": "Heading 3"
+        },
+        {
+          "value": "h4",
+          "label": "Heading 4"
+        },
+        {
+          "value": "h5",
+          "label": "Heading 5"
+        }
+      ],
+      "default": "h4"
+    },
+    {
+      "type": "header",
+      "content": "Accordion style"
+    },
+    {
+      "type": "select",
+      "id": "icon_style",
+      "label": "Icon",
+      "options": [
+        {
+          "value": "caret",
+          "label": "Caret"
+        },
+        {
+          "value": "plus",
+          "label": "Plus"
+        }
+      ],
+      "default": "caret"
+    },
+    {
+      "type": "checkbox",
+      "id": "dividers",
+      "label": "Show dividers",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "heading_preset",
+      "label": "Panel heading style",
+      "options": [
+        {
+          "value": "paragraph",
+          "label": "Paragraph"
+        },
+        {
+          "value": "h6",
+          "label": "Heading 6"
+        },
+        {
+          "value": "h5",
+          "label": "Heading 5"
+        },
+        {
+          "value": "h4",
+          "label": "Heading 4"
+        }
+      ],
+      "default": "h5"
+    },
+    {
+      "type": "select",
+      "id": "content_width",
+      "label": "Width",
+      "options": [
+        {
+          "value": "page",
+          "label": "Page"
+        },
+        {
+          "value": "narrow",
+          "label": "Narrow"
+        }
+      ],
+      "default": "page"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "row_padding",
+      "label": "Panel vertical padding",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "padding-block-start",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding-block-end",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "default": 32
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product details accordion",
+      "blocks": [
+        {
+          "type": "panel",
+          "settings": {
+            "heading": "Description",
+            "source": "description",
+            "open_by_default": true
+          }
+        },
+        {
+          "type": "panel",
+          "settings": {
+            "heading": "Specifications",
+            "source": "specifications"
+          }
+        },
+        {
+          "type": "panel",
+          "settings": {
+            "heading": "Care instructions",
+            "source": "care_instructions"
+          }
+        },
+        {
+          "type": "panel",
+          "settings": {
+            "heading": "Shipping and returns",
+            "source": "shipping_returns"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
