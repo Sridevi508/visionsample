@@ -1,7 +1,7 @@
 {%- comment -%}
   About image cards: centred eyebrow and heading above a grid of image cards (blocks).
   Used twice by templates/page.about.json (Why Choose Bisha, Our Impact).
-  Desktop: cards per row setting (4 by default); mobile: 2x2 by default.
+  Desktop: cards per row setting (4 by default); mobile: 1 or 2 per row (select, 2x2 on the About page).
 {%- endcomment -%}
 {{ 'about-page.css' | asset_url | stylesheet_tag }}
 {%- render 'about-fonts', heading_font: section.settings.heading_font, body_font: section.settings.body_font, section_id: section.id -%}
@@ -11,7 +11,7 @@
 -%}
 <div
   class="about-section about-cards"
-  style="--about-text: {{ section.settings.text_color }}; --about-bg: {{ section.settings.background_color }}; --about-width: {{ section.settings.content_width }}px; --about-pt: {{ section.settings.padding_top }}px; --about-pb: {{ section.settings.padding_bottom }}px; --about-pt-m: {{ section.settings.padding_top_mobile }}px; --about-pb-m: {{ section.settings.padding_bottom_mobile }}px; --about-h-size: {{ section.settings.heading_size }}px; --about-h-size-m: {{ section.settings.heading_size_mobile }}px; --about-eyebrow-size: {{ section.settings.eyebrow_size }}px; --about-cols: {{ section.settings.columns }}; --about-cols-m: {{ section.settings.columns_mobile }}; --about-card-gap: {{ section.settings.card_gap }}px; --about-card-gap-m: {{ section.settings.card_gap_mobile }}px; --about-card-ratio: {{ section.settings.card_ratio }}; --about-radius: {{ section.settings.card_radius }}px; --about-card-title-size: {{ section.settings.card_title_size }}px; --about-card-title-size-m: {{ section.settings.card_title_size_mobile }}px; --about-card-text-size: {{ section.settings.card_text_size }}px; --about-card-text-size-m: {{ section.settings.card_text_size_mobile }}px;"
+  style="--about-text: {{ section.settings.text_color }}; --about-bg: {{ section.settings.background_color }}; --about-width: {{ section.settings.content_width }}px; --about-pt: {{ section.settings.padding_top }}px; --about-pb: {{ section.settings.padding_bottom }}px; --about-pt-m: {{ section.settings.padding_top_mobile }}px; --about-pb-m: {{ section.settings.padding_bottom_mobile }}px; --about-h-size: {{ section.settings.heading_size }}px; --about-h-size-m: {{ section.settings.heading_size_mobile }}px; --about-eyebrow-size: {{ section.settings.eyebrow_size }}px; --about-cols: {{ section.settings.columns }}; --about-cols-m: {{ section.settings.columns_mobile | plus: 0 }}; --about-card-gap: {{ section.settings.card_gap }}px; --about-card-gap-m: {{ section.settings.card_gap_mobile }}px; --about-card-ratio: {{ section.settings.card_ratio }}; --about-radius: {{ section.settings.card_radius }}px; --about-card-title-size: {{ section.settings.card_title_size }}px; --about-card-title-size-m: {{ section.settings.card_title_size_mobile }}px; --about-card-text-size: {{ section.settings.card_text_size }}px; --about-card-text-size-m: {{ section.settings.card_text_size_mobile }}px;"
 >
   <div class="about-section__inner">
     {%- if eyebrow != blank or heading != blank -%}
@@ -112,13 +112,20 @@
       "default": 4
     },
     {
-      "type": "range",
+      "type": "select",
       "id": "columns_mobile",
       "label": "Cards per row (mobile)",
-      "min": 1,
-      "max": 2,
-      "step": 1,
-      "default": 2
+      "options": [
+        {
+          "value": "1",
+          "label": "1 column"
+        },
+        {
+          "value": "2",
+          "label": "2 columns"
+        }
+      ],
+      "default": "1"
     },
     {
       "type": "range",
@@ -226,8 +233,8 @@
       "type": "font_picker",
       "id": "heading_font",
       "label": "Heading font",
-      "default": "forum_n4",
-      "info": "Design: Forum. Applies to this section only."
+      "default": "assistant_n4",
+      "info": "Applies to this section only."
     },
     {
       "type": "font_picker",
