@@ -1,0 +1,233 @@
+{%- comment -%}
+  About hero: full-width background image with dark overlay, eyebrow and H1.
+  Used by templates/page.about.json. Shows a placeholder until an image is selected.
+{%- endcomment -%}
+{{ 'about-page.css' | asset_url | stylesheet_tag }}
+{%- render 'about-fonts', heading_font: section.settings.heading_font, body_font: section.settings.body_font, section_id: section.id -%}
+{%- liquid
+  assign desktop_image = section.settings.image | default: section.settings.image_mobile
+  assign eyebrow = section.settings.eyebrow | strip
+  assign heading = section.settings.heading | strip
+  assign overlay_alpha = section.settings.overlay_opacity | divided_by: 100.0
+-%}
+<div
+  class="about-section about-hero"
+  style="--about-text: {{ section.settings.text_color }}; --about-width: {{ section.settings.content_width }}px; --about-hero-h: {{ section.settings.height }}px; --about-hero-h-m: {{ section.settings.height_mobile }}px; --about-hero-heading-width: {{ section.settings.heading_width }}px; --about-h-size: {{ section.settings.heading_size }}px; --about-h-size-m: {{ section.settings.heading_size_mobile }}px; --about-eyebrow-size: {{ section.settings.eyebrow_size }}px; --about-overlay: {{ section.settings.overlay_color | color_modify: 'alpha', overlay_alpha }};"
+>
+  <div class="about-hero__media">
+    {%- if desktop_image != blank -%}
+      <picture>
+        {%- if section.settings.image_mobile != blank and section.settings.image != blank -%}
+          <source
+            media="(max-width: 749px)"
+            srcset="{{ section.settings.image_mobile | image_url: width: 375 }} 375w, {{ section.settings.image_mobile | image_url: width: 750 }} 750w, {{ section.settings.image_mobile | image_url: width: 1100 }} 1100w"
+            sizes="100vw"
+            width="{{ section.settings.image_mobile.width }}"
+            height="{{ section.settings.image_mobile.height }}"
+          >
+        {%- endif -%}
+        {{
+          desktop_image
+          | image_url: width: 3000
+          | image_tag: widths: '750, 1100, 1500, 1920, 2400, 3000', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: desktop_image.alt
+        }}
+      </picture>
+    {%- else -%}
+      {{ 'hero-apparel-1' | placeholder_svg_tag: 'about-placeholder' }}
+    {%- endif -%}
+    <div class="about-hero__overlay"></div>
+  </div>
+
+  {%- if eyebrow != blank or heading != blank -%}
+    <div class="about-section__inner about-hero__content{% if section.settings.alignment == 'left' %} about-hero__content--left{% endif %}">
+      {%- if eyebrow != blank -%}
+        <p class="about-eyebrow">{{ eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if heading != blank -%}
+        <h1 class="about-heading">{{ heading | escape }}</h1>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "About hero",
+  "tag": "section",
+  "class": "about-hero-section",
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  },
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background image (desktop)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Background image (mobile)",
+      "info": "Optional. Uses the desktop image when empty."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "ABOUT US"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Timeless Heritage, Woven for Modern Homes.",
+      "info": "Shown as the page's main heading (H1)."
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "Text alignment",
+      "options": [
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "header",
+      "content": "Size"
+    },
+    {
+      "type": "range",
+      "id": "height",
+      "label": "Height (desktop)",
+      "min": 300,
+      "max": 400,
+      "step": 1,
+      "unit": "px",
+      "default": 381
+    },
+    {
+      "type": "range",
+      "id": "height_mobile",
+      "label": "Height (mobile)",
+      "min": 200,
+      "max": 300,
+      "step": 1,
+      "unit": "px",
+      "default": 237
+    },
+    {
+      "type": "range",
+      "id": "heading_width",
+      "label": "Heading max width",
+      "min": 300,
+      "max": 1300,
+      "step": 20,
+      "unit": "px",
+      "default": 900
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "Heading font",
+      "default": "forum_n4",
+      "info": "Design: Forum. Applies to this section only."
+    },
+    {
+      "type": "font_picker",
+      "id": "body_font",
+      "label": "Body font",
+      "default": "figtree_n4",
+      "info": "Design: Figtree. Applies to this section only."
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size (desktop)",
+      "min": 16,
+      "max": 72,
+      "step": 1,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading size (mobile)",
+      "min": 14,
+      "max": 56,
+      "step": 1,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "eyebrow_size",
+      "label": "Eyebrow size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay opacity",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 40
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "Content width",
+      "min": 900,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "default": 1300
+    }
+  ],
+  "presets": [
+    {
+      "name": "About hero"
+    }
+  ]
+}
+{% endschema %}

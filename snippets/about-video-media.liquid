@@ -1,0 +1,56 @@
+{%- doc -%}
+  Video area for the About page: a poster (or placeholder) with a play button.
+  With a Shopify-hosted video selected, the button plays it inline (assets/about-video.js).
+  Without a video, the poster or placeholder still shows with a play icon (not clickable).
+
+  @param {object} [video] - video setting value (Shopify-hosted)
+  @param {object} [poster] - image_picker value used as poster
+  @param {string} [placeholder] - placeholder_svg_tag name
+  @param {string} [sizes] - sizes attribute for the poster
+  @param {string} [ratio] - CSS aspect-ratio, e.g. '4 / 3'
+  @param {string} [alt] - fallback alt text for the poster
+
+  @example
+  {% render 'about-video-media', video: section.settings.video, poster: section.settings.poster, ratio: '4 / 3' %}
+{%- enddoc -%}
+{%- liquid
+  assign poster_image = poster
+  if poster_image == blank and video != blank
+    assign poster_image = video.preview_image
+  endif
+  assign poster_sizes = sizes | default: '(min-width: 990px) 50vw, 100vw'
+  assign poster_alt = poster_image.alt | default: alt | default: video.alt
+  assign placeholder_name = placeholder | default: 'lifestyle-1'
+-%}
+<about-video-player
+  class="about-media about-video"
+  style="--about-media-ratio: {{ ratio | default: '4 / 3' }};"
+>
+  {%- if poster_image != blank -%}
+    {{
+      poster_image
+      | image_url: width: 1600
+      | image_tag: widths: '375, 550, 750, 1100, 1300, 1600', sizes: poster_sizes, loading: 'lazy', class: 'about-video__poster', alt: poster_alt
+    }}
+  {%- else -%}
+    {{ placeholder_name | placeholder_svg_tag: 'about-video__poster about-placeholder' }}
+  {%- endif -%}
+
+  {%- if video != blank -%}
+    <button
+      type="button"
+      class="about-video__play"
+      aria-label="{{ 'accessibility.play_video' | t | escape }}"
+      data-about-video-play
+    >
+      <span class="about-video__icon" aria-hidden="true">{{ 'icon-play.svg' | inline_asset_content }}</span>
+    </button>
+    <template data-about-video-template>
+      {{ video | video_tag: image_size: '1600x', controls: true, autoplay: false, preload: 'metadata' }}
+    </template>
+  {%- else -%}
+    <span class="about-video__play about-video__play--static" aria-hidden="true">
+      <span class="about-video__icon">{{ 'icon-play.svg' | inline_asset_content }}</span>
+    </span>
+  {%- endif -%}
+</about-video-player>
