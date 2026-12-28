@@ -1,0 +1,212 @@
+{
+  "sections": {
+    "hero": {
+      "type": "about-hero",
+      "settings": {
+        "eyebrow": "ABOUT US",
+        "heading": "Timeless Heritage, Woven for Modern Homes.",
+        "alignment": "center",
+        "height": 381,
+        "height_mobile": 237,
+        "heading_size": 50,
+        "heading_size_mobile": 28,
+        "text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 40
+      }
+    },
+    "who_we_are": {
+      "type": "about-media-text",
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "hand",
+            "label": "Hand Crafted in India"
+          }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "artisans",
+            "label": "Generational Master Artisans"
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2"
+      ],
+      "settings": {
+        "eyebrow": "WHO WE ARE",
+        "heading": "More Than a Rug. A Legacy Woven by Hands",
+        "body": "<p>At Bisha Rugs, every piece begins with a pair of skilled hands. Our rugs are <strong>hand crafted in India</strong> by <strong>generational master artisans</strong> who learned their craft from the families before them.</p><p>Each knot carries that heritage forward, so the rug you bring home is <strong>more than décor: it is a legacy woven by hand</strong>, made to be lived with and loved for years.</p>",
+        "media_type": "video",
+        "media_position": "right",
+        "media_first_mobile": false
+      }
+    },
+    "philosophy": {
+      "type": "about-overlap-images",
+      "settings": {
+        "eyebrow": "OUR PHILOSOPHY",
+        "heading": "Honouring the Hands Behind Every Rug",
+        "body": "<p>We believe a beautiful rug should honour the people who make it. <strong>Every Bisha rug is shaped by the hands of skilled artisans</strong>, and we want their craft to be seen and valued.</p><p>Rather than chasing trends, we focus on <strong>time-honoured weaving techniques</strong>, considered design and materials chosen with care, such as <strong>premium New Zealand wool and natural dyes</strong>.</p><p>The result is a rug with character and soul: <strong>a quiet piece of heritage</strong>, made for modern homes.</p>",
+        "media_position": "left",
+        "media_first_mobile": false,
+        "image_1_grayscale": true
+      }
+    },
+    "why_choose": {
+      "type": "about-image-cards",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "title": "Generational Artisans",
+            "text": "Woven by master artisans whose skills have been passed down through generations."
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "title": "Premium New Zealand Wool",
+            "text": "Soft, resilient wool chosen for comfort and long-lasting beauty."
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "title": "Naturally Dyed",
+            "text": "Coloured with natural dyes for rich, warm and lasting tones."
+          }
+        },
+        "card_4": {
+          "type": "card",
+          "settings": {
+            "title": "Made Just for You",
+            "text": "Each rug is crafted with care, ready to become part of your home."
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3",
+        "card_4"
+      ],
+      "settings": {
+        "eyebrow": "WHY CHOOSE BISHA",
+        "heading": "Crafted with Purpose",
+        "alignment": "center",
+        "columns": 4,
+        "columns_mobile": 2,
+        "card_gap": 16,
+        "card_gap_mobile": 7,
+        "background_color": "#f3eee4",
+        "text_color": "#000000"
+      }
+    },
+    "crafted_in_india": {
+      "type": "about-media-text",
+      "blocks": {
+        "craft_feature_1": {
+          "type": "feature",
+          "settings": {
+            "icon": "wool",
+            "label": "Premium New Zealand Wool"
+          }
+        },
+        "craft_feature_2": {
+          "type": "feature",
+          "settings": {
+            "icon": "dye",
+            "label": "Colored with Natural Dyes"
+          }
+        }
+      },
+      "block_order": [
+        "craft_feature_1",
+        "craft_feature_2"
+      ],
+      "settings": {
+        "eyebrow": "CRAFTED IN INDIA",
+        "heading": "Handcrafted in India. Loved Around the World.",
+        "body": "<p>Our rugs are <strong>handcrafted in India</strong>, where rug weaving is a craft passed down through generations. Each design is brought to life slowly and with care.</p><p>We use <strong>premium New Zealand wool</strong>, valued for its softness and resilience, and <strong>colour it with natural dyes</strong> for rich, lasting tones, so every rug is ready to be <strong>loved in homes around the world</strong>.</p>",
+        "media_type": "video",
+        "media_position": "right",
+        "media_first_mobile": true
+      }
+    },
+    "our_impact": {
+      "type": "about-image-cards",
+      "blocks": {
+        "impact_card_1": {
+          "type": "card",
+          "settings": {
+            "title": "Empowering Artisan Communities",
+            "text": "Every rug supports the artisans and communities who keep this craft alive."
+          }
+        },
+        "impact_card_2": {
+          "type": "card",
+          "settings": {
+            "title": "Sustainable by Choice",
+            "text": "Natural fibres and natural dyes, chosen with care for people and the planet."
+          }
+        },
+        "impact_card_3": {
+          "type": "card",
+          "settings": {
+            "title": "Heritage Worth Preserving",
+            "text": "Traditional weaving techniques, kept alive for the next generation."
+          }
+        },
+        "impact_card_4": {
+          "type": "card",
+          "settings": {
+            "title": "Authentic, Never Replicated",
+            "text": "Handmade pieces with the character only human hands can give."
+          }
+        }
+      },
+      "block_order": [
+        "impact_card_1",
+        "impact_card_2",
+        "impact_card_3",
+        "impact_card_4"
+      ],
+      "settings": {
+        "eyebrow": "OUR IMPACT",
+        "heading": "Every Bisha Rug Tells a Bigger Story",
+        "alignment": "center",
+        "columns": 4,
+        "columns_mobile": 2,
+        "card_gap": 16,
+        "card_gap_mobile": 7,
+        "background_color": "#f3eee4",
+        "text_color": "#000000"
+      }
+    },
+    "founder_note": {
+      "type": "about-founder-note",
+      "settings": {
+        "eyebrow": "FOUNDERS NOTE",
+        "heading": "A Message from Our Founder",
+        "body": "<p>Placeholder: founder's message, paragraph 1. Paste the text from the Figma design.</p><p>Placeholder: founder's message, paragraph 2.</p>",
+        "signature_name": "- Founder's Name",
+        "signature_role": "Founder, Bisha Rugs",
+        "media_position": "left"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "who_we_are",
+    "philosophy",
+    "why_choose",
+    "crafted_in_india",
+    "our_impact",
+    "founder_note"
+  ]
+}

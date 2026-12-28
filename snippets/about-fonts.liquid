@@ -1,0 +1,31 @@
+{%- doc -%}
+  Loads the About page fonts for one section and exposes them as CSS variables
+  scoped to that section only (the global theme fonts are not changed).
+  Used by the about-* sections of templates/page.about.json.
+
+  @param {object} heading_font - font_picker value for headings
+  @param {object} body_font - font_picker value for body text
+  @param {string} section_id - section.id, used to scope the variables
+
+  @example
+  {% render 'about-fonts', heading_font: section.settings.heading_font, body_font: section.settings.body_font, section_id: section.id %}
+{%- enddoc -%}
+{%- liquid
+  assign body_500 = body_font | font_modify: 'weight', '500'
+  assign body_600 = body_font | font_modify: 'weight', '600'
+  assign body_700 = body_font | font_modify: 'weight', 'bold'
+  assign body_italic = body_font | font_modify: 'style', 'italic'
+-%}
+<style>
+  {{ heading_font | font_face: font_display: 'swap' }}
+  {{ body_font | font_face: font_display: 'swap' }}
+  {%- if body_500 %}{{ body_500 | font_face: font_display: 'swap' }}{% endif -%}
+  {%- if body_600 %}{{ body_600 | font_face: font_display: 'swap' }}{% endif -%}
+  {%- if body_700 %}{{ body_700 | font_face: font_display: 'swap' }}{% endif -%}
+  {%- if body_italic %}{{ body_italic | font_face: font_display: 'swap' }}{% endif %}
+  #shopify-section-{{ section_id }} {
+    --about-heading-font: {{ heading_font.family }}, {{ heading_font.fallback_families }};
+    --about-heading-weight: {{ heading_font.weight }};
+    --about-body-font: {{ body_font.family }}, {{ body_font.fallback_families }};
+  }
+</style>
