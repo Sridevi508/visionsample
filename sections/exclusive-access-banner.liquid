@@ -1,0 +1,130 @@
+{%- comment -%}
+  Exclusive Access banner (task 1221894804867410).
+  Image-only, full-width banner. The whole image is a link that smooth-scrolls to the
+  Exclusive Access sign-up form section (#exclusive-access). Renders nothing when disabled.
+{%- endcomment -%}
+{%- if section.settings.enabled -%}
+  {%- liquid
+    assign desktop_image = section.settings.image_desktop
+    assign mobile_image = section.settings.image_mobile
+    assign link_label = section.settings.link_label | default: 'Go to Exclusive Access sign-up'
+    assign widths = '375, 550, 750, 1100, 1500, 1920, 2560, 3840' | split: ', '
+  -%}
+  {{ 'custom-exclusive-access.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'custom-exclusive-access.js' | asset_url }}" defer></script>
+
+  <exclusive-access-banner class="exclusive-access-banner">
+    <a
+      class="exclusive-access-banner__link"
+      href="#exclusive-access"
+      aria-label="{{ link_label | escape }}"
+    >
+      <picture class="exclusive-access-banner__picture">
+        {%- comment -%} Mobile image (below 750px) {%- endcomment -%}
+        {%- if mobile_image != blank -%}
+          <source
+            media="(max-width: 749px)"
+            srcset="
+              {%- for w in widths -%}
+                {%- assign w_num = w | plus: 0 -%}
+                {%- if w_num < mobile_image.width -%}{{ mobile_image | image_url: width: w_num }} {{ w_num }}w, {% endif -%}
+              {%- endfor -%}
+              {{ mobile_image | image_url }} {{ mobile_image.width }}w
+            "
+            sizes="100vw"
+            width="{{ mobile_image.width }}"
+            height="{{ mobile_image.height }}"
+          >
+        {%- else -%}
+          <source
+            media="(max-width: 749px)"
+            srcset="{{ 'exclusive-banner-mobile.jpg' | asset_url }}"
+            width="578"
+            height="809"
+          >
+        {%- endif -%}
+
+        {%- comment -%} Desktop image (750px and up); the link carries the accessible name, so alt is empty {%- endcomment -%}
+        {%- if desktop_image != blank -%}
+          <img
+            class="exclusive-access-banner__image"
+            src="{{ desktop_image | image_url: width: 1920 }}"
+            srcset="
+              {%- for w in widths -%}
+                {%- assign w_num = w | plus: 0 -%}
+                {%- if w_num < desktop_image.width -%}{{ desktop_image | image_url: width: w_num }} {{ w_num }}w, {% endif -%}
+              {%- endfor -%}
+              {{ desktop_image | image_url }} {{ desktop_image.width }}w
+            "
+            sizes="100vw"
+            width="{{ desktop_image.width }}"
+            height="{{ desktop_image.height }}"
+            alt=""
+            loading="eager"
+            fetchpriority="high"
+          >
+        {%- else -%}
+          <img
+            class="exclusive-access-banner__image"
+            src="{{ 'exclusive-banner-desktop.jpg' | asset_url }}"
+            width="1519"
+            height="801"
+            alt=""
+            loading="eager"
+            fetchpriority="high"
+          >
+        {%- endif -%}
+      </picture>
+    </a>
+  </exclusive-access-banner>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Exclusive Access banner",
+  "tag": "section",
+  "class": "exclusive-access-banner-section",
+  "enabled_on": {
+    "templates": ["index"]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Show banner",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_desktop",
+      "label": "Desktop image",
+      "info": "Shown from 750px wide. Leave empty to use the bundled exclusive-banner-desktop.jpg."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile image",
+      "info": "Shown below 750px wide. Leave empty to use the bundled exclusive-banner-mobile.jpg."
+    },
+    {
+      "type": "header",
+      "content": "Accessibility"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label for screen readers",
+      "default": "Go to Exclusive Access sign-up"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Exclusive Access banner"
+    }
+  ]
+}
+{% endschema %}

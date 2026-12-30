@@ -1,0 +1,410 @@
+{%- comment -%}
+  Exclusive Access sign-up form (task 1221894804867410).
+  Shopify contact form (emails the store) with Name*, Phone*, Email* and optional Foot size.
+  Pre-fills logged-in customers, shows success/error messages in place and brings the
+  section (#exclusive-access) back into view after submit. Renders nothing when disabled.
+{%- endcomment -%}
+{%- if section.settings.enabled -%}
+  {%- liquid
+    assign form_id = 'ContactForm-exclusive-access'
+    assign bg_desktop = section.settings.bg_image_desktop
+    assign bg_mobile = section.settings.bg_image_mobile
+
+    assign prefill_name = ''
+    assign prefill_email = ''
+    assign prefill_phone = ''
+    if customer
+      assign prefill_name = customer.first_name | append: ' ' | append: customer.last_name | strip
+      assign prefill_email = customer.email
+      assign prefill_phone = customer.phone | default: ''
+    endif
+  -%}
+  {{ 'custom-exclusive-access.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'custom-exclusive-access.js' | asset_url }}" defer></script>
+
+  <div
+    id="exclusive-access"
+    class="exclusive-access"
+    tabindex="-1"
+    {% if section.settings.heading != blank %}
+      role="region"
+      aria-labelledby="ExclusiveAccess-heading-{{ section.id }}"
+    {% endif %}
+    style="
+      --ea-background: {{ section.settings.color_background }};
+      --ea-text: {{ section.settings.color_text }};
+      --ea-heading: {{ section.settings.color_heading }};
+      --ea-button-bg: {{ section.settings.color_button_background }};
+      --ea-button-text: {{ section.settings.color_button_text }};
+      --ea-input-bg: {{ section.settings.color_input_background }};
+      --ea-input-border: {{ section.settings.color_input_border }};
+      --ea-input-text: {{ section.settings.color_input_text }};
+      --ea-panel-opacity: {{ section.settings.panel_opacity }}%;
+      --ea-padding-top: {{ section.settings.padding_top }}px;
+      --ea-padding-bottom: {{ section.settings.padding_bottom }}px;
+      --ea-bg-desktop: url('{% if bg_desktop != blank %}{{ bg_desktop | image_url: width: 2880 }}{% else %}{{ 'exclusive-form-bg-desktop.jpg' | asset_url }}{% endif %}');
+      --ea-bg-mobile: url('{% if bg_mobile != blank %}{{ bg_mobile | image_url: width: 1100 }}{% else %}{{ 'exclusive-form-bg-mobile.jpg' | asset_url }}{% endif %}');
+    "
+  >
+    <exclusive-access-form class="exclusive-access__inner">
+      <div class="exclusive-access__panel">
+        {%- if section.settings.heading != blank -%}
+          <h2 id="ExclusiveAccess-heading-{{ section.id }}" class="exclusive-access__heading">
+            {{- section.settings.heading | escape -}}
+          </h2>
+        {%- endif -%}
+        {%- if section.settings.description != blank -%}
+          <p class="exclusive-access__description">{{ section.settings.description | escape }}</p>
+        {%- endif -%}
+
+        {%- form 'contact', id: form_id, class: 'exclusive-access__form' -%}
+          {%- if form.posted_successfully? -%}
+            <div
+              class="exclusive-access__status exclusive-access__status--success"
+              role="status"
+              aria-live="polite"
+              tabindex="-1"
+              data-exclusive-access-status="success"
+            >
+              {{- section.settings.success_message | escape -}}
+            </div>
+          {%- elsif form.errors -%}
+            <div
+              class="exclusive-access__status exclusive-access__status--error"
+              role="alert"
+              tabindex="-1"
+              data-exclusive-access-status="error"
+            >
+              <p class="exclusive-access__status-title">{{ section.settings.error_summary | escape }}</p>
+              <ul class="exclusive-access__error-list">
+                {%- for field in form.errors -%}
+                  <li>
+                    {%- if field == 'form' -%}
+                      {{- form.errors.messages[field] | escape -}}
+                    {%- else -%}
+                      {{- form.errors.translated_fields[field] | capitalize | escape }}
+                      {{ form.errors.messages[field] | escape -}}
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+
+          {%- comment -%} Name (required) {%- endcomment -%}
+          <div class="exclusive-access__field">
+            <label class="exclusive-access__label" for="{{ form_id }}-name">
+              {{- section.settings.label_name | escape -}}
+              <span class="exclusive-access__required" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="{{ form_id }}-name"
+              class="exclusive-access__input"
+              name="contact[Name]"
+              autocomplete="name"
+              required
+              aria-required="true"
+              value="{{ prefill_name | escape }}"
+              {% if form.errors contains 'Name' %}
+                aria-invalid="true"
+                aria-describedby="{{ form_id }}-name-error"
+              {% endif %}
+            >
+            {%- if form.errors contains 'Name' -%}
+              <p id="{{ form_id }}-name-error" class="exclusive-access__field-error">
+                {{- form.errors.translated_fields.Name | capitalize | escape }}
+                {{ form.errors.messages.Name | escape -}}
+              </p>
+            {%- endif -%}
+          </div>
+
+          {%- comment -%} Phone (required, permissive pattern: digits, spaces, +, -, brackets) {%- endcomment -%}
+          <div class="exclusive-access__field">
+            <label class="exclusive-access__label" for="{{ form_id }}-phone">
+              {{- section.settings.label_phone | escape -}}
+              <span class="exclusive-access__required" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="tel"
+              id="{{ form_id }}-phone"
+              class="exclusive-access__input"
+              name="contact[Phone]"
+              autocomplete="tel"
+              inputmode="tel"
+              required
+              aria-required="true"
+              pattern="[0-9 +\(\)\-]{5,25}"
+              title="{{ section.settings.phone_hint | escape }}"
+              value="{{ prefill_phone | escape }}"
+              {% if form.errors contains 'Phone' %}
+                aria-invalid="true"
+                aria-describedby="{{ form_id }}-phone-error"
+              {% endif %}
+            >
+            {%- if form.errors contains 'Phone' -%}
+              <p id="{{ form_id }}-phone-error" class="exclusive-access__field-error">
+                {{- form.errors.translated_fields.Phone | capitalize | escape }}
+                {{ form.errors.messages.Phone | escape -}}
+              </p>
+            {%- endif -%}
+          </div>
+
+          {%- comment -%} Email (required) {%- endcomment -%}
+          <div class="exclusive-access__field">
+            <label class="exclusive-access__label" for="{{ form_id }}-email">
+              {{- section.settings.label_email | escape -}}
+              <span class="exclusive-access__required" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="email"
+              id="{{ form_id }}-email"
+              class="exclusive-access__input"
+              name="contact[email]"
+              autocomplete="email"
+              spellcheck="false"
+              autocapitalize="off"
+              required
+              aria-required="true"
+              value="{% if form.email %}{{ form.email | escape }}{% else %}{{ prefill_email | escape }}{% endif %}"
+              {% if form.errors contains 'email' %}
+                aria-invalid="true"
+                aria-describedby="{{ form_id }}-email-error"
+              {% endif %}
+            >
+            {%- if form.errors contains 'email' -%}
+              <p id="{{ form_id }}-email-error" class="exclusive-access__field-error">
+                {{- form.errors.translated_fields.email | capitalize | escape }}
+                {{ form.errors.messages.email | escape -}}
+              </p>
+            {%- endif -%}
+          </div>
+
+          {%- comment -%} Foot size (optional, free text e.g. UK 6, 38, 7.5W) {%- endcomment -%}
+          <div class="exclusive-access__field">
+            <label class="exclusive-access__label" for="{{ form_id }}-foot-size">
+              {{- section.settings.label_foot_size | escape -}}
+            </label>
+            <input
+              type="text"
+              id="{{ form_id }}-foot-size"
+              class="exclusive-access__input"
+              name="contact[Foot size]"
+              autocomplete="off"
+              maxlength="40"
+              {% if section.settings.placeholder_foot_size != blank %}
+                placeholder="{{ section.settings.placeholder_foot_size | escape }}"
+              {% endif %}
+            >
+          </div>
+
+          <button type="submit" class="exclusive-access__submit">
+            {{- section.settings.button_label | default: 'Submit' | escape -}}
+          </button>
+        {%- endform -%}
+      </div>
+    </exclusive-access-form>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Exclusive Access form",
+  "tag": "section",
+  "class": "exclusive-access-form-section",
+  "enabled_on": {
+    "templates": ["index"]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enabled",
+      "label": "Show sign-up form",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Background images"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_desktop",
+      "label": "Background image desktop",
+      "info": "Shown from 750px wide. Leave empty to use the bundled exclusive-form-bg-desktop.jpg."
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_mobile",
+      "label": "Background image mobile",
+      "info": "Shown below 750px wide. Leave empty to use the bundled exclusive-form-bg-mobile.jpg."
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Exclusive Access Starts Here"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Limited. Loud. Yours. Girls, secure your sneakers now - no second chances!"
+    },
+    {
+      "type": "header",
+      "content": "Form labels and messages"
+    },
+    {
+      "type": "text",
+      "id": "label_name",
+      "label": "Name label",
+      "default": "Name"
+    },
+    {
+      "type": "text",
+      "id": "label_phone",
+      "label": "Phone label",
+      "default": "Phone"
+    },
+    {
+      "type": "text",
+      "id": "phone_hint",
+      "label": "Phone format hint",
+      "info": "Shown by the browser when the phone number contains characters other than digits, spaces, +, - and brackets.",
+      "default": "Use digits, spaces, +, - and brackets only."
+    },
+    {
+      "type": "text",
+      "id": "label_email",
+      "label": "Email label",
+      "default": "Email"
+    },
+    {
+      "type": "text",
+      "id": "label_foot_size",
+      "label": "Foot size label",
+      "default": "Foot size (optional)"
+    },
+    {
+      "type": "text",
+      "id": "placeholder_foot_size",
+      "label": "Foot size placeholder",
+      "default": "e.g. UK 6, 38 or 7.5W"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Submit button label",
+      "default": "Submit"
+    },
+    {
+      "type": "text",
+      "id": "success_message",
+      "label": "Success message",
+      "default": "Thanks — you're on the list!"
+    },
+    {
+      "type": "text",
+      "id": "error_summary",
+      "label": "Error summary",
+      "default": "Please check the fields below and try again."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "color_background",
+      "label": "Background",
+      "default": "#A32A24"
+    },
+    {
+      "type": "range",
+      "id": "panel_opacity",
+      "label": "Content panel opacity",
+      "info": "Background-coloured panel behind the form so text stays readable over the swoosh. 0 = no panel.",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 85
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Text",
+      "default": "#FDEFC6"
+    },
+    {
+      "type": "color",
+      "id": "color_heading",
+      "label": "Heading",
+      "default": "#FDEFC6"
+    },
+    {
+      "type": "color",
+      "id": "color_button_background",
+      "label": "Button background",
+      "default": "#FDEFC6"
+    },
+    {
+      "type": "color",
+      "id": "color_button_text",
+      "label": "Button text",
+      "default": "#A32A24"
+    },
+    {
+      "type": "color",
+      "id": "color_input_background",
+      "label": "Input background",
+      "default": "#FDEFC6"
+    },
+    {
+      "type": "color",
+      "id": "color_input_border",
+      "label": "Input border",
+      "default": "#FDEFC6"
+    },
+    {
+      "type": "color",
+      "id": "color_input_text",
+      "label": "Input text",
+      "default": "#A32A24"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 80
+    }
+  ],
+  "presets": [
+    {
+      "name": "Exclusive Access form"
+    }
+  ]
+}
+{% endschema %}

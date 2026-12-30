@@ -8,6 +8,13 @@
  * ------------------------------------------------------------
  */{
   "sections": {
+    "exclusive_access_banner": {
+      "type": "exclusive-access-banner",
+      "settings": {
+        "enabled": true,
+        "link_label": "Go to Exclusive Access sign-up"
+      }
+    },
     "hero_jVaWmY": {
       "type": "hero",
       "blocks": {
@@ -277,10 +284,40 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
+    },
+    "exclusive_access_form": {
+      "type": "exclusive-access-form",
+      "settings": {
+        "enabled": true,
+        "heading": "Exclusive Access Starts Here",
+        "description": "Limited. Loud. Yours. Girls, secure your sneakers now - no second chances!",
+        "label_name": "Name",
+        "label_phone": "Phone",
+        "phone_hint": "Use digits, spaces, +, - and brackets only.",
+        "label_email": "Email",
+        "label_foot_size": "Foot size (optional)",
+        "placeholder_foot_size": "e.g. UK 6, 38 or 7.5W",
+        "button_label": "Submit",
+        "success_message": "Thanks — you're on the list!",
+        "error_summary": "Please check the fields below and try again.",
+        "color_background": "#A32A24",
+        "panel_opacity": 85,
+        "color_text": "#FDEFC6",
+        "color_heading": "#FDEFC6",
+        "color_button_background": "#FDEFC6",
+        "color_button_text": "#A32A24",
+        "color_input_background": "#FDEFC6",
+        "color_input_border": "#FDEFC6",
+        "color_input_text": "#A32A24",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
     }
   },
   "order": [
+    "exclusive_access_banner",
     "hero_jVaWmY",
-    "product_list_fa6P9H"
+    "product_list_fa6P9H",
+    "exclusive_access_form"
   ]
 }

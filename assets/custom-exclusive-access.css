@@ -1,0 +1,217 @@
+/* Exclusive Access sign-up (task 1221894804867410): banner + form. All rules scoped to .exclusive-access* */
+
+/* ---------- Banner ---------- */
+.exclusive-access-banner {
+  display: block;
+  width: 100%;
+}
+
+.exclusive-access-banner__link {
+  display: block;
+  width: 100%;
+  line-height: 0;
+  text-decoration: none;
+}
+
+.exclusive-access-banner__link:focus-visible {
+  outline: 3px solid #fdefc6;
+  outline-offset: -6px;
+  box-shadow: inset 0 0 0 9px #a32a24;
+}
+
+.exclusive-access-banner__picture,
+.exclusive-access-banner__image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- Form section ---------- */
+.exclusive-access {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  overflow: hidden;
+  padding: var(--ea-padding-top, 80px) 16px var(--ea-padding-bottom, 80px);
+  color: var(--ea-text);
+  background-color: var(--ea-background);
+  background-image: var(--ea-bg-mobile);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  scroll-margin-top: var(--header-height, 0px);
+}
+
+@media screen and (min-width: 750px) {
+  .exclusive-access {
+    padding-inline: 32px;
+    background-image: var(--ea-bg-desktop);
+  }
+}
+
+.exclusive-access:focus {
+  outline: none;
+}
+
+.exclusive-access__inner {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 600px;
+  margin-inline: auto;
+}
+
+.exclusive-access__panel {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 32px 20px;
+  border-radius: var(--style-border-radius-inputs, 8px);
+  background-color: color-mix(in srgb, var(--ea-background) var(--ea-panel-opacity, 85%), transparent);
+}
+
+@media screen and (min-width: 750px) {
+  .exclusive-access__panel {
+    padding: 48px 40px;
+  }
+}
+
+.exclusive-access__heading {
+  margin: 0 0 12px;
+  color: var(--ea-heading);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.exclusive-access__description {
+  margin: 0 0 28px;
+  color: var(--ea-text);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.exclusive-access__form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.exclusive-access__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+
+.exclusive-access__label {
+  color: var(--ea-text);
+  font-weight: 600;
+}
+
+.exclusive-access__required {
+  margin-inline-start: 2px;
+}
+
+.exclusive-access__input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 12px 16px;
+  font: inherit;
+  color: var(--ea-input-text);
+  background-color: var(--ea-input-bg);
+  border: 2px solid var(--ea-input-border);
+  border-radius: var(--style-border-radius-inputs, 8px);
+  -webkit-font-smoothing: antialiased;
+}
+
+.exclusive-access__input:focus-visible {
+  outline: 3px solid var(--ea-text);
+  outline-offset: 2px;
+}
+
+.exclusive-access__input[aria-invalid='true'] {
+  border-color: var(--ea-text);
+  box-shadow: 0 0 0 2px var(--ea-input-text);
+}
+
+.exclusive-access__field-error {
+  margin: 0;
+  color: var(--ea-text);
+  font-weight: 600;
+}
+
+.exclusive-access__field-error::before {
+  content: '! ';
+}
+
+.exclusive-access__status {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--ea-text);
+  border-radius: var(--style-border-radius-inputs, 8px);
+  color: var(--ea-text);
+  font-weight: 600;
+  text-align: center;
+}
+
+.exclusive-access__status:focus {
+  outline: none;
+}
+
+.exclusive-access__status--error {
+  text-align: start;
+}
+
+.exclusive-access__status-title {
+  margin: 0;
+}
+
+.exclusive-access__error-list {
+  margin: 6px 0 0;
+  padding-inline-start: 20px;
+  font-weight: 400;
+}
+
+.exclusive-access__submit {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 12px 24px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ea-button-text);
+  background-color: var(--ea-button-bg);
+  border: 2px solid var(--ea-button-bg);
+  border-radius: var(--style-border-radius-buttons-primary, 999px);
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.exclusive-access__submit:hover {
+  opacity: 0.9;
+}
+
+.exclusive-access__submit:focus-visible {
+  outline: 3px solid var(--ea-text);
+  outline-offset: 3px;
+}
+
+@media screen and (min-width: 750px) {
+  .exclusive-access__submit {
+    width: auto;
+    align-self: center;
+    min-width: 200px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exclusive-access__submit {
+    transition: none;
+  }
+}
