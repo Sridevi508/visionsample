@@ -35,12 +35,76 @@
   <div
     class="collection-wrapper grid gap-style{% if section.settings.product_grid_width == 'full-width' %} collection-wrapper--grid-full-width{% endif %}"
   >
+    {% liquid
+      # Shop by Color (task 1221894804867432). Only runs when the enable_new_filters gate is on;
+      # with the gate off the allow-list stays blank, so the filters block renders every filter as before.
+      assign shop_by_color_filter = nil
+      assign shop_by_color_allowed_filters = ''
+
+      if section.settings.enable_new_filters
+        assign shop_by_color_label_setting = section.settings.color_filter_label | strip | downcase
+
+        # 1) Label match against the configurable setting (case-insensitive)
+        if shop_by_color_label_setting != blank
+          for filter in collection.filters
+            if filter.type == 'list'
+              assign shop_by_color_label = filter.label | strip | downcase
+              if shop_by_color_label == shop_by_color_label_setting
+                assign shop_by_color_filter = filter
+                break
+              endif
+            endif
+          endfor
+        endif
+
+        # 2) Fallback: param_name containing color/colour (case-insensitive)
+        if shop_by_color_filter == nil
+          for filter in collection.filters
+            if filter.type == 'list'
+              assign shop_by_color_param = filter.param_name | downcase
+              if shop_by_color_param contains 'color' or shop_by_color_param contains 'colour'
+                assign shop_by_color_filter = filter
+                break
+              endif
+            endif
+          endfor
+        endif
+
+        # Allow-list of every filter except the colour filter, so Color appears only once on the page
+        for filter in collection.filters
+          if shop_by_color_filter != nil and filter.param_name == shop_by_color_filter.param_name
+            continue
+          endif
+          assign shop_by_color_allowed_filters = shop_by_color_allowed_filters | append: filter.param_name | append: ','
+        endfor
+
+        # Colour is the only filter: pass a non-blank but empty list so the guard still runs and nothing else shows
+        if shop_by_color_filter != nil and shop_by_color_allowed_filters == ''
+          assign shop_by_color_allowed_filters = ','
+        endif
+      endif
+    %}
+
     {% content_for 'block',
       type: 'filters',
       id: 'filters',
       results: collection,
-      results_size: collection.products_count
+      results_size: collection.products_count,
+      allowed_filters: shop_by_color_allowed_filters
     %}
+
+    {% if section.settings.enable_new_filters and shop_by_color_filter != nil %}
+      {% comment %}
+        Shop by Color strip. It sits after the filters block in the DOM and is shown above the toolbar with CSS order,
+        inside this section so the theme's Section Rendering update re-renders it after every filter change.
+      {% endcomment %}
+      {% render 'shop-by-color',
+        color_filter: shop_by_color_filter,
+        heading: section.settings.color_heading,
+        section_id: section.id,
+        results_url: collection.url
+      %}
+    {% endif %}
 
     {% assign products_per_page = 24 %}
 
@@ -93,6 +157,33 @@
     "templates": ["collection"]
   },
   "settings": [
+    {
+      "type": "header",
+      "content": "Shop by Color"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_new_filters",
+      "label": "Enable Shop by Color strip",
+      "info": "Shows a colour swatch strip above the filters and removes the colour filter from the filter list. Needs a colour filter in Search & Discovery.",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "color_filter_label",
+      "label": "Colour filter label",
+      "info": "Label of the Search & Discovery filter to show as swatches. Filters whose parameter contains color or colour are used if no label matches.",
+      "default": "Color",
+      "visible_if": "{{ section.settings.enable_new_filters }}"
+    },
+    {
+      "type": "text",
+      "id": "color_heading",
+      "label": "Heading",
+      "info": "Shown on desktop only. Leave blank to hide.",
+      "default": "Shop by Color:",
+      "visible_if": "{{ section.settings.enable_new_filters }}"
+    },
     {
       "type": "select",
       "id": "layout_type",

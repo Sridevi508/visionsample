@@ -5,6 +5,7 @@
   @param {object} results - The search results object
   @param {number} results_size - The number of products in the search results
   @param {object} [filters] - The filters object
+  @param {string} [allowed_filters] - Optional comma-separated allow-list of filter labels or param names (case-insensitive). Omitted or blank renders every filter.
 {%- enddoc -%}
 
 <script
@@ -26,6 +27,13 @@
   assign filters = filters | default: results.filters
   assign total_active_values = 0
 
+  # Shop by Color (task 1221894804867432): opt-in allow-list. Only active when a caller passes allowed_filters.
+  assign use_filter_allow_list = false
+  if allowed_filters != blank
+    assign use_filter_allow_list = true
+    assign allowed_filter_keys = allowed_filters | downcase | replace: ', ', ',' | replace: ' ,', ',' | strip | split: ','
+  endif
+
   # Calculate facets margin style
   capture facets_margin_style
     echo '--facets-margin: 0px '
@@ -38,6 +46,13 @@
   endcapture
 
   for filter in filters
+    if use_filter_allow_list
+      assign allow_list_label = filter.label | strip | downcase
+      assign allow_list_param = filter.param_name | downcase
+      unless allowed_filter_keys contains allow_list_label or allowed_filter_keys contains allow_list_param
+        continue
+      endunless
+    endif
     case filter.type
       when 'price_range'
         if filter.min_value.value != null or filter.max_value.value != null
@@ -158,7 +173,8 @@
               filters: filters,
               results_url: results_url,
               show_filter_label: block_settings.show_filter_label,
-              should_show_clear_all: true
+              should_show_clear_all: true,
+              allowed_filters: allowed_filters
             %}
 
             {% if block_settings.enable_filtering %}
@@ -166,6 +182,15 @@
 
               {% capture rendered_filters %}
                 {%- for filter in filters -%}
+                  {%- liquid
+                    if use_filter_allow_list
+                      assign allow_list_label = filter.label | strip | downcase
+                      assign allow_list_param = filter.param_name | downcase
+                      unless allowed_filter_keys contains allow_list_label or allowed_filter_keys contains allow_list_param
+                        continue
+                      endunless
+                    endif
+                  -%}
                   {% case filter.type %}
                     {% when 'price_range' %}
                       {%- liquid
@@ -425,7 +450,8 @@
                 filters: filters,
                 results_url: results_url,
                 show_filter_label: block_settings.show_filter_label,
-                should_show_clear_all: false
+                should_show_clear_all: false,
+                allowed_filters: allowed_filters
               %}
 
               <div class="facets__filters-wrapper">
@@ -433,6 +459,15 @@
                 {% assign is_active = false %}
 
                 {%- for filter in filters -%}
+                  {%- liquid
+                    if use_filter_allow_list
+                      assign allow_list_label = filter.label | strip | downcase
+                      assign allow_list_param = filter.param_name | downcase
+                      unless allowed_filter_keys contains allow_list_label or allowed_filter_keys contains allow_list_param
+                        continue
+                      endunless
+                    endif
+                  -%}
                   {% case filter.type %}
                     {% when 'price_range' %}
                       {%- liquid

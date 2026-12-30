@@ -7,10 +7,29 @@
   @param {boolean} show_filter_label - Whether to show the filter label
   @param {string} results_url - The results URL
   @param {boolean} should_show_clear_all - Whether to show the clear all button
+  @param {string} [allowed_filters] - Optional comma-separated allow-list of filter labels or param names (case-insensitive). Omitted or blank renders every filter.
 {%- enddoc -%}
+
+{%- liquid
+  # Shop by Color (task 1221894804867432): opt-in allow-list, skipped when allowed_filters is omitted or blank.
+  assign use_filter_allow_list = false
+  if allowed_filters != blank
+    assign use_filter_allow_list = true
+    assign allowed_filter_keys = allowed_filters | downcase | replace: ', ', ',' | replace: ' ,', ',' | strip | split: ','
+  endif
+-%}
 
 <div class="facets-remove facets-remove--mobile-and-vertical">
   {%- for filter in filters -%}
+    {%- liquid
+      if use_filter_allow_list
+        assign allow_list_label = filter.label | strip | downcase
+        assign allow_list_param = filter.param_name | downcase
+        unless allowed_filter_keys contains allow_list_label or allowed_filter_keys contains allow_list_param
+          continue
+        endunless
+      endif
+    -%}
     {% if filter.type == 'price_range' and filter.min_value.value != null or filter.max_value.value != null %}
       {%- liquid
         assign is_active = true

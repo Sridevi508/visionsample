@@ -1,0 +1,446 @@
+{%- doc -%}
+  Shop by Color swatch strip (task 1221894804867432).
+  Rendered by sections/main-collection.liquid only when section.settings.enable_new_filters is on.
+  All markup and CSS live in this snippet, so nothing is output while the gate is off.
+  Filtering re-uses the theme's existing AJAX flow: <facet-remove-component> + facets.js removeFilter
+  (pushState + Section Rendering API). No new JavaScript.
+
+  @param {object} color_filter - The colour filter from collection.filters (list or swatch type)
+  @param {string} [heading] - Optional heading shown inline to the left on desktop (hidden on mobile)
+  @param {string} section_id - The section ID, used to scope the CSS and to re-render the section
+  @param {string} results_url - The collection URL (action of the helper form)
+{%- enddoc -%}
+
+{%- liquid
+  assign active_color_count = color_filter.active_values | size
+  assign all_label = 'content.shop_by_color_all' | t
+-%}
+
+{%- if color_filter != blank and color_filter.values.size > 0 -%}
+  <style>
+    #shopify-section-{{ section_id }} .shop-by-color {
+      --sbc-swatch-size: 56px;
+      --sbc-gap: 28px;
+      --sbc-item-width: 57px;
+      --sbc-heading-gap: 38px;
+      --sbc-label-gap: 17px;
+      --sbc-ring-offset: 4px;
+      --sbc-color-active: #000000;
+      --sbc-color-inactive: #696969;
+      --sbc-neutral: #f2f2f2;
+      --sbc-neutral-border: #d9d9d9;
+
+      order: -1;
+      display: flex;
+      align-items: flex-start;
+      min-width: 0;
+      padding-block: 24px 0;
+      margin: 0;
+      font-family: var(--font-body--family);
+    }
+
+    @media screen and (min-width: 750px) {
+      #shopify-section-{{ section_id }} .shop-by-color {
+        grid-column: var(--centered);
+      }
+    }
+
+    #shopify-section-{{ section_id }} .shop-by-color__form {
+      display: contents;
+    }
+
+    #shopify-section-{{ section_id }} .shop-by-color__heading {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      height: var(--sbc-swatch-size);
+      margin: 0 var(--sbc-heading-gap) 0 0;
+      font-family: var(--font-body--family);
+      font-size: 16px;
+      line-height: 22px;
+      font-weight: 600;
+      color: var(--sbc-color-active);
+      white-space: nowrap;
+    }
+
+    #shopify-section-{{ section_id }} .shop-by-color__track {
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: var(--sbc-ring-offset);
+      margin: calc(var(--sbc-ring-offset) * -1);
+    }
+
+    #shopify-section-{{ section_id }} .shop-by-color__track::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+    }
+
+    #shopify-section-{{ section_id }} .shop-by-color__list {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: var(--sbc-gap);
+      width: max-content;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    #shopify-section-{{ section_id }} .shop-by-color__list > li {
+      flex: 0 0 auto;
+      margin: 0;
+    }
+
+    #shopify-section-{{ section_id }} .shop-by-color__item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: var(--sbc-item-width);
+      color: var(--sbc-color-inactive);
+      text-decoration: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #shopify-section-{{ section_id }} .shop-by-color__item:focus-visible {
+      outline: none;
+    }
+
+    #shopify-section-{{ section_id }} .shop-by-color__item:focus-visible .shop-by-color__swatch {
+      outline: var(--focus-outline-width, 2px) solid currentColor;
+      outline-offset: 4px;
+    }
+
+    /* No-JS fallback: a plain link stretched over the item (only rendered inside <noscript>) */
+    #shopify-section-{{ section_id }} .shop-by-color__nojs-link {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      color: transparent;
+      font-size: 0;
+    }
+
+    #shopify-section-{{ section_id }} .shop-by-color__item--disabled {
+      cursor: default;
+      opacity: 0.4;
+    }
+
+    /* Every fallback branch renders into this identical fixed-size box */
+    #shopify-section-{{ section_id }} .shop-by-color__swatch {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      width: var(--sbc-swatch-size);
+      height: var(--sbc-swatch-size);
+      flex: 0 0 auto;
+      overflow: hidden;
+      border-radius: 50%;
+      background: var(--sbc-swatch-background, var(--sbc-neutral));
+      background-size: cover;
+      background-position: center;
+      box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+      transition: box-shadow 0.15s ease;
+    }
+
+    #shopify-section-{{ section_id }} .shop-by-color__swatch img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    #shopify-section-{{ section_id }} .shop-by-color__swatch--text,
+    #shopify-section-{{ section_id }} .shop-by-color__swatch--all {
+      background: var(--sbc-neutral);
+      box-shadow: inset 0 0 0 1px var(--sbc-neutral-border);
+    }
+
+    #shopify-section-{{ section_id }} .shop-by-color__swatch-text {
+      max-width: calc(100% - 8px);
+      overflow: hidden;
+      font-size: 10px;
+      line-height: 12px;
+      color: var(--sbc-color-active);
+      text-align: center;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Active ring: 1px clear + 1px ring outside the circle, drawn with box-shadow so there is no layout shift */
+    #shopify-section-{{ section_id }} .shop-by-color__item--active .shop-by-color__swatch {
+      box-shadow:
+        inset 0 0 0 1px rgb(0 0 0 / 0.12),
+        0 0 0 1px var(--color-background, #ffffff),
+        0 0 0 2px var(--sbc-color-active);
+    }
+
+    #shopify-section-{{ section_id }} .shop-by-color__item--active .shop-by-color__swatch--text,
+    #shopify-section-{{ section_id }} .shop-by-color__item--active .shop-by-color__swatch--all {
+      box-shadow:
+        inset 0 0 0 1px var(--sbc-neutral-border),
+        0 0 0 1px var(--color-background, #ffffff),
+        0 0 0 2px var(--sbc-color-active);
+    }
+
+    /* Fixed-height label box: switching between the active and inactive line-heights never moves anything */
+    #shopify-section-{{ section_id }} .shop-by-color__label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 28px;
+      margin-block-start: var(--sbc-label-gap);
+      font-size: 13px;
+      line-height: 28px;
+      font-weight: 400;
+      color: var(--sbc-color-inactive);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    #shopify-section-{{ section_id }} .shop-by-color__label-text {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Reserves the bold width so the label does not change width when it becomes active */
+    #shopify-section-{{ section_id }} .shop-by-color__label-text::after {
+      content: attr(data-label);
+      content: attr(data-label) / '';
+      height: 0;
+      overflow: hidden;
+      visibility: hidden;
+      font-weight: 600;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    #shopify-section-{{ section_id }} .shop-by-color__item--active .shop-by-color__label {
+      line-height: 15px;
+      font-weight: 600;
+      color: var(--sbc-color-active);
+    }
+
+    @media screen and (max-width: 749px) {
+      #shopify-section-{{ section_id }} .shop-by-color {
+        --sbc-color-inactive: #7d7d7d;
+
+        padding-block-start: 20px;
+      }
+
+      /* Mobile: no visible heading. Kept for screen readers (visually hidden, not display: none) */
+      #shopify-section-{{ section_id }} .shop-by-color__heading {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      /* Mobile: the row runs edge to edge; the gutter comes back as padding and scroll padding */
+      #shopify-section-{{ section_id }} .shop-by-color__track {
+        margin-block: calc(var(--sbc-ring-offset) * -1);
+        margin-inline: calc(var(--page-margin) * -1);
+        padding-block: var(--sbc-ring-offset);
+        padding-inline: var(--page-margin);
+        scroll-padding-inline-start: var(--page-margin);
+      }
+
+      #shopify-section-{{ section_id }} .shop-by-color__label {
+        height: 17px;
+        font-size: 12px;
+        line-height: 17px;
+        font-weight: 500;
+      }
+
+      #shopify-section-{{ section_id }} .shop-by-color__item--active .shop-by-color__label {
+        line-height: 17px;
+        font-weight: 600;
+      }
+    }
+  </style>
+
+  {% comment %}
+    Rendered after the filters block in the DOM and moved above the toolbar with CSS order: -1, so that facets.js
+    (which falls back to the first <facets-form-component> in the section for sorting) keeps using the filters form.
+  {% endcomment %}
+  <div
+    class="shop-by-color"
+    data-testid="shop-by-color"
+  >
+    <facets-form-component
+      class="shop-by-color__form"
+      section-id="{{ section_id }}"
+    >
+      <form
+        action="{{ results_url | escape }}"
+        class="shop-by-color__form-element"
+        ref="facetsForm"
+        aria-hidden="true"
+      ></form>
+
+      {%- if heading != blank -%}
+        <p
+          class="shop-by-color__heading"
+          id="ShopByColorHeading-{{ section_id }}"
+        >
+          {{- heading | escape -}}
+        </p>
+      {%- endif -%}
+
+      <div class="shop-by-color__track">
+        <ul
+          class="shop-by-color__list"
+          role="list"
+          {% if heading != blank %}
+            aria-labelledby="ShopByColorHeading-{{ section_id }}"
+          {% else %}
+            aria-label="{{ color_filter.label | escape }}"
+          {% endif %}
+        >
+          <li>
+            {%- comment -%} 'All' is not a filter value: it clears only the colour filter (other filters, price and sort stay) {%- endcomment -%}
+            <facet-remove-component
+              class="shop-by-color__item{% if active_color_count == 0 %} shop-by-color__item--active{% endif %}"
+              data-url="{{ color_filter.url_to_remove | escape }}"
+              role="button"
+              tabindex="0"
+              aria-pressed="{% if active_color_count == 0 %}true{% else %}false{% endif %}"
+              on:click="/removeFilter?form="
+              on:keydown="/removeFilter?form="
+            >
+              <noscript>
+                <a
+                  class="shop-by-color__nojs-link"
+                  href="{{ color_filter.url_to_remove | escape }}"
+                >
+                  {{- all_label | escape -}}
+                </a>
+              </noscript>
+              <span
+                class="shop-by-color__swatch shop-by-color__swatch--all"
+                aria-hidden="true"
+              ></span>
+              <span class="shop-by-color__label">
+                <span
+                  class="shop-by-color__label-text"
+                  data-label="{{ all_label | escape }}"
+                >
+                  {{- all_label | escape -}}
+                </span>
+              </span>
+            </facet-remove-component>
+          </li>
+
+          {%- for value in color_filter.values -%}
+            {%- liquid
+              assign value_disabled = false
+              if value.count == 0 and value.active == false
+                assign value_disabled = true
+              endif
+
+              if value.active
+                assign value_url = value.url_to_remove
+              else
+                assign value_url = value.url_to_add
+              endif
+
+              # Fallback order: filter_value.image -> swatch.image -> swatch.color -> text label
+              assign swatch_mode = 'text'
+              if value.image
+                assign swatch_mode = 'image'
+              elsif value.swatch.image
+                assign swatch_mode = 'swatch-image'
+              elsif value.swatch.color
+                assign swatch_mode = 'swatch-color'
+              endif
+            -%}
+            <li>
+              {%- if value_disabled -%}
+                <span
+                  class="shop-by-color__item shop-by-color__item--disabled"
+                  aria-disabled="true"
+                  title="{{ value.label | escape }} (0)"
+                >
+              {%- else -%}
+                <facet-remove-component
+                  class="shop-by-color__item{% if value.active %} shop-by-color__item--active{% endif %}"
+                  data-url="{{ value_url | escape }}"
+                  role="button"
+                  tabindex="0"
+                  aria-pressed="{% if value.active %}true{% else %}false{% endif %}"
+                  on:click="/removeFilter?form="
+                  on:keydown="/removeFilter?form="
+                >
+                  <noscript>
+                    <a
+                      class="shop-by-color__nojs-link"
+                      href="{{ value_url | escape }}"
+                    >
+                      {{- value.label | escape -}}
+                    </a>
+                  </noscript>
+              {%- endif -%}
+
+              {%- case swatch_mode -%}
+                {%- when 'image' -%}
+                  <span
+                    class="shop-by-color__swatch shop-by-color__swatch--image"
+                    aria-hidden="true"
+                  >
+                    {{- value.image | image_url: width: 112, height: 112, crop: 'center' | image_tag: alt: '', loading: 'lazy', width: 56, height: 56 -}}
+                  </span>
+                {%- when 'swatch-image' -%}
+                  <span
+                    class="shop-by-color__swatch shop-by-color__swatch--image"
+                    aria-hidden="true"
+                  >
+                    {{- value.swatch.image | image_url: width: 112, height: 112, crop: 'center' | image_tag: alt: '', loading: 'lazy', width: 56, height: 56 -}}
+                  </span>
+                {%- when 'swatch-color' -%}
+                  <span
+                    class="shop-by-color__swatch shop-by-color__swatch--color"
+                    style="--sbc-swatch-background: rgb({{ value.swatch.color.rgb | escape }});"
+                    aria-hidden="true"
+                  ></span>
+                {%- else -%}
+                  <span
+                    class="shop-by-color__swatch shop-by-color__swatch--text"
+                    aria-hidden="true"
+                  >
+                    <span class="shop-by-color__swatch-text">{{ value.label | escape }}</span>
+                  </span>
+              {%- endcase -%}
+
+              <span class="shop-by-color__label">
+                <span
+                  class="shop-by-color__label-text"
+                  data-label="{{ value.label | escape }}"
+                >
+                  {{- value.label | escape -}}
+                </span>
+              </span>
+
+              {%- if value_disabled -%}
+                </span>
+              {%- else -%}
+                </facet-remove-component>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </facets-form-component>
+  </div>
+{%- endif -%}
